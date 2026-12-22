@@ -39,7 +39,7 @@ func whitelabelToken(ring *encryption.Keyring, bot database.WhitelabelBot) (stri
 
 func (d *Daemon) SweepAutoClose(ctx context.Context) {
 	d.logger.Debug("Starting autoclose sweep")
-	tickets, err := d.scan()
+	tickets, err := d.scan(ctx)
 	if err != nil {
 		d.logger.Error("Error querying database for tickets to close (autoclose)", zap.Error(err))
 		return

@@ -2,11 +2,11 @@ package daemon
 
 import (
 	"context"
-	"github.com/TicketsBot/autoclosedaemon/config"
 	"github.com/TicketsBot-cloud/common/autoclose"
 	"github.com/TicketsBot-cloud/common/encryption"
 	"github.com/TicketsBot-cloud/common/premium"
 	"github.com/TicketsBot-cloud/database"
+	"github.com/TicketsBot/autoclosedaemon/config"
 	"github.com/go-redis/redis/v8"
 	"go.uber.org/zap"
 	"time"
@@ -57,12 +57,10 @@ func (d *Daemon) Start() {
 	d.doOne()
 
 	for {
-		select {
-		case <-time.After(d.sweepTime):
-			d.logger.Debug("Starting run")
-			d.doOne()
-			d.logger.Debug("Finished run")
-		}
+		time.Sleep(d.sweepTime)
+		d.logger.Debug("Starting run")
+		d.doOne()
+		d.logger.Debug("Finished run")
 	}
 }
 

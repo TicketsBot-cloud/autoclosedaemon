@@ -9,8 +9,8 @@ go 1.26.0
 // replace github.com/TicketsBot-cloud/gdl => ../gdl
 
 require (
-	github.com/TicketsBot-cloud/common v0.0.0-20261125211506-1dc1b3403cad
-	github.com/TicketsBot-cloud/gdl v0.0.0-20260612070331-a3947b410d3e
+	github.com/TicketsBot-cloud/common v0.0.0-20261220105012-20b1dfbcae00
+	github.com/TicketsBot-cloud/gdl v0.0.0-20261220104359-fad3361d427c
 	github.com/caarlos0/env v3.5.0+incompatible
 	github.com/getsentry/sentry-go v0.21.0
 	github.com/go-redis/redis/v8 v8.11.3
@@ -19,12 +19,12 @@ require (
 )
 
 require (
-	github.com/klauspost/compress v1.17.8 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	golang.org/x/exp v0.0.0-20241108190413-2d47ceb2692f // indirect; indirect1
 )
 
 require (
-	github.com/TicketsBot-cloud/database v0.0.0-20261125210836-e9dee689b8ff
+	github.com/TicketsBot-cloud/database v0.0.0-20261222104221-58c58edc1f87
 	github.com/TicketsBot/ttlcache v1.6.1-0.20200405150101-acc18e37b261 // indirect
 	github.com/boltdb/bolt v1.3.1 // indirect
 	github.com/cespare/xxhash/v2 v2.1.1 // indirect
@@ -37,7 +37,6 @@ require (
 	github.com/jackc/pgproto3/v2 v2.3.3 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
 	github.com/jackc/pgtype v1.14.4 // indirect
-	github.com/jackc/pgx v3.6.2+incompatible // indirect
 	github.com/jackc/puddle v1.3.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/juju/ratelimit v1.0.1 // indirect
@@ -45,10 +44,10 @@ require (
 	github.com/modern-go/reflect2 v1.0.2 // indirect
 	github.com/pasztorpisti/qs v0.0.0-20171216220353-8d6c33ee906c // indirect
 	github.com/pkg/errors v0.9.1 // indirect
-	github.com/sirupsen/logrus v1.9.0 // indirect
+	github.com/sirupsen/logrus v1.10.2 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )

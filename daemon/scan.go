@@ -2,10 +2,12 @@ package daemon
 
 import (
 	"context"
+	"fmt"
+
 	"github.com/TicketsBot-cloud/common/autoclose"
 )
 
-func (d *Daemon) scan() (tickets []autoclose.Ticket, err error) {
+func (d *Daemon) scan(ctx context.Context) ([]autoclose.Ticket, error) {
 	query := `
 SELECT
     t.id,
@@ -47,21 +49,25 @@ WHERE
 `
 
 	// doesn't matter what table we query from, all same conn
-	rows, err := d.db.Tickets.Query(context.Background(), query)
+	rows, err := d.db.Tickets.Query(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("query autoclose candidates: %w", err)
+	}
 	defer rows.Close()
 
-	if err != nil {
-		return
-	}
-
+	var tickets []autoclose.Ticket
 	for rows.Next() {
 		var ticket autoclose.Ticket
-		if err = rows.Scan(&ticket.TicketId, &ticket.GuildId, &ticket.LastMessageId); err != nil {
-			return
+		if err := rows.Scan(&ticket.TicketId, &ticket.GuildId, &ticket.LastMessageId); err != nil {
+			return nil, fmt.Errorf("scan autoclose candidate: %w", err)
 		}
 
 		tickets = append(tickets, ticket)
 	}
 
-	return
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate autoclose candidates: %w", err)
+	}
+
+	return tickets, nil
 }
